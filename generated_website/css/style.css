@@ -1,0 +1,456 @@
+/* ------------------------------------------------------------
+   CSS Reset & Base
+   ------------------------------------------------------------ */
+
+/* Box sizing rules */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin & padding */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Set core body defaults */
+html {
+  /* 1rem = 10px */
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* ------------------------------------------------------------
+   CSS Custom Properties (Design Tokens)
+   ------------------------------------------------------------ */
+
+:root {
+  /* Colors */
+  --color-primary: #0066ff;
+  --color-primary-dark: #004fcc;
+  --color-secondary: #ff6600;
+  --color-bg: #ffffff;
+  --color-bg-dark: #f4f4f4;
+  --color-text: #222222;
+  --color-muted: #777777;
+  --color-border: #e0e0e0;
+
+  /* High‑contrast for accessibility */
+  --color-high-contrast: #000000;
+
+  /* Font families */
+  --font-sans: 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+
+  /* Spacing */
+  --space-xxs: 0.4rem;   /* 4px */
+  --space-xs: 0.8rem;    /* 8px */
+  --space-sm: 1.2rem;    /* 12px */
+  --space-md: 1.6rem;    /* 16px */
+  --space-lg: 2.4rem;    /* 24px */
+  --space-xl: 3.2rem;    /* 32px */
+  --space-xxl: 4.8rem;   /* 48px */
+}
+
+/* ------------------------------------------------------------
+   Utility & Accessibility
+   ------------------------------------------------------------ */
+
+/* Focus visible – keep visible for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Skip‑link (if added in HTML) */
+.skip-link {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  background: var(--color-primary);
+  color: #fff;
+  padding: var(--space-xs);
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+  left: var(--space-sm);
+}
+
+/* ------------------------------------------------------------
+   Layout – Grid for Page Structure
+   ------------------------------------------------------------ */
+
+header, footer {
+  background-color: var(--color-bg-dark);
+  padding: var(--space-md) var(--space-lg);
+}
+
+main {
+  /* Not used directly – sections are placed inside body grid */
+}
+
+/* ------------------------------------------------------------
+   Navigation Bar – Flexbox
+   ------------------------------------------------------------ */
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo img {
+  height: 4rem; /* 40px */
+  width: auto;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 1.6rem; /* 16px */
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  color: var(--color-primary);
+}
+
+/* Hamburger button */
+.nav-toggle {
+  display: none; /* hidden on desktop */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 3rem;
+  height: 2.5rem;
+  position: relative;
+}
+
+/* Hamburger lines */
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after {
+  content: '';
+  display: block;
+  background: var(--color-text);
+  height: 0.3rem;
+  width: 100%;
+  border-radius: 2px;
+  position: absolute;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-toggle span {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nav-toggle span::before {
+  top: -0.9rem;
+}
+
+.nav-toggle span::after {
+  top: 0.9rem;
+}
+
+/* When menu is open – toggle via .nav-open on body */
+body.nav-open .nav-toggle span {
+  background: transparent;
+}
+
+body.nav-open .nav-toggle span::before {
+  transform: translateY(0.9rem) rotate(45deg);
+}
+
+body.nav-open .nav-toggle span::after {
+  transform: translateY(-0.9rem) rotate(-45deg);
+}
+
+/* Mobile nav state */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-bg-dark);
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  body.nav-open .nav-links {
+    max-height: 30rem; /* enough to show items */
+  }
+}
+
+/* ------------------------------------------------------------
+   Hero Section
+   ------------------------------------------------------------ */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  background: url('../assets/hero-placeholder.jpg') center/cover no-repeat;
+  color: #fff;
+  padding: var(--space-lg);
+  position: relative;
+}
+
+/* Dark overlay for readability */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 4rem; /* 40px */
+  margin-bottom: var(--space-sm);
+}
+
+.hero .subheadline {
+  font-size: 2rem; /* 20px */
+  margin-bottom: var(--space-lg);
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-primary);
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.8rem;
+  border-radius: 0.4rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.cta-btn:hover,
+.cta-btn:focus {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+/* ------------------------------------------------------------
+   Feature / Service Cards – Grid + Flexbox
+   ------------------------------------------------------------ */
+
+.features {
+  padding: var(--space-xxl) var(--space-lg);
+  background: var(--color-bg);
+}
+
+.features h2 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: var(--space-xl);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-lg);
+}
+
+.feature-card,
+.service-card {
+  background: var(--color-bg-dark);
+  padding: var(--space-lg);
+  border-radius: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover,
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.icon-placeholder {
+  width: 5rem;
+  height: 5rem;
+  background: var(--color-primary);
+  border-radius: 50%;
+}
+
+.feature-card h3,
+.service-card h3 {
+  font-size: 2rem;
+  margin-bottom: var(--space-xs);
+}
+
+.feature-card p,
+.service-card p {
+  font-size: 1.4rem;
+  color: var(--color-muted);
+}
+
+/* ------------------------------------------------------------
+   Contact Form
+   ------------------------------------------------------------ */
+
+.contact {
+  padding: var(--space-xxl) var(--space-lg);
+  background: var(--color-bg-dark);
+}
+
+.contact h2 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: var(--space-xl);
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.contact-form label {
+  font-size: 1.4rem;
+  margin-bottom: 0.2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  font-size: 1.6rem;
+}
+
+.submit-btn {
+  align-self: flex-start;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-secondary);
+  color: #fff;
+  border: none;
+  border-radius: 0.4rem;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submit-btn:hover,
+.submit-btn:focus {
+  background: darkorange;
+}
+
+/* ------------------------------------------------------------
+   Footer – Flexbox
+   ------------------------------------------------------------ */
+
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+  padding: var(--space-md) var(--space-lg);
+}
+
+.social-links {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.social-links a img {
+  width: 2.4rem;
+  height: 2.4rem;
+  filter: invert(0.2);
+  transition: filter 0.3s ease;
+}
+
+.social-links a:hover img,
+.social-links a:focus img {
+  filter: invert(0.5);
+}
+
+footer p {
+  font-size: 1.2rem;
+  color: var(--color-muted);
+}
+
+/* ------------------------------------------------------------
+   Responsive Breakpoints
+   ------------------------------------------------------------ */
+
+@media (max-width: 1024px) {
+  .hero h1 {
+    font-size: 3.2rem;
+  }
+
+  .hero .subheadline {
+    font-size: 1.8rem;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .hero .subheadline {
+    font-size: 1.6rem;
+  }
+
+  .features {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
